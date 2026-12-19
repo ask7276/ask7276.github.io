@@ -6,3 +6,7 @@ dist/
 .env.*
 !.env.example
 *.log
+.claude/
+memory/
+designs/
+BRIEF.md
