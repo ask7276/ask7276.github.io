@@ -1,0 +1,77 @@
+headline:
+  before: "The road "
+  emphasis: "so far"
+  after: "."
+
+jobs:
+  - org: Stripe
+    initial: S
+    logo: /logos/stripe.png
+    role: "Software Engineer, Global Networking"
+    dates: "Oct 2026 - Present"
+    kind: work
+    summary: ""
+    chips: []
+    points: []
+
+  - org: Goldman Sachs
+    initial: G
+    logo: /logos/goldman-sachs.svg
+    role: "Quantitative Engineer, Fundamental Equity"
+    dates: "Nov 2024 - Oct 2026"
+    kind: work
+    summary: "Built the portfolio monitoring platform CIOs and PMs use for cross-portfolio risk and performance analytics across $100B+ AUM in Fundamental Equity."
+    chips: ["Portfolio Management", "LLM Agent", "Risk Analytics"]
+    points:
+      - "Built end-to-end a portfolio monitoring platform for Chief Investment Officers (CIOs) and Portfolio Managers (PMs), covering cross-portfolio risk and performance analytics across $100B+ AUM."
+      - "Contributed to a decision analytics framework quantifying systematic patterns in trade and rebalance behaviour."
+      - "Extended an LLM agent framework with tools enabling natural-language portfolio research and management for PMs and analysts."
+
+  - org: Flipkart
+    initial: F
+    logo: /logos/flipkart.png
+    role: "Software Engineer, Data Platform"
+    dates: "Jul 2022 - Oct 2024"
+    kind: work
+    summary: "Contributed to Flipkart's in-house data streaming platform on Spark and Flink, processing 100+ TB/day."
+    chips: ["Apache Spark", "Apache Flink", "Hybrid Cloud"]
+    points:
+      - "Contributed to an in-house data streaming platform built on Apache Spark and Flink, processing 100+ TB/day."
+      - "Enhanced the ingestion architecture with hybrid-cloud support, parallel multi-schema ingestion, and cross-environment data portability, improving reliability and operational resilience."
+      - "Helped build custom Pub/Sub payload compression that cut payload size by 70% and saved INR 8M/month in infrastructure cost."
+
+  - org: Flipkart
+    initial: F
+    logo: /logos/flipkart.png
+    role: "Software Engineer Intern, Marketplaces"
+    dates: "May 2021 - Jul 2021"
+    kind: work
+    summary: "Built a verification layer for schemas and policies used to validate seller item listings on the Flipkart Seller Platform."
+    chips: []
+    points: []
+
+education:
+  - org: IIT Guwahati
+    initial: I
+    logo: /logos/iit-guwahati.svg
+    role: "B.Tech, Computer Science and Engineering"
+    dates: "2018 - 2022"
+    kind: edu
+    summary: "Research on graph representation learning; ICPC regionalist."
+    chips: ["Network Representation Learning", "ICPC AIR 79"]
+    points:
+      - "Bachelor's Thesis, Graph Representation Learning: Extended subgraph sampling in the Graph-BERT NRL model to incorporate node attributes."
+      - "Achieved 40%+ compute cost reduction with comparable embedding quality via optimised sampling."
+      - "Relevant coursework: Data Structures and Algorithms, Operating Systems, Computer Networks, Deep Learning, Databases, Probability, Linear Algebra."
+
+achievements:
+  - { value: "AIR 79",  label: "ICPC Asia Kanpur-Mathura Regionals" }
+  - { value: "AIR 460", label: "Google Kick Start Round C, of 10,000+" }
+  - { value: "Top 60",  label: "Indian National Mathematics Olympiad" }
+  - { value: "Top 1%",  label: "National Physics Olympiad, selected for INPhO" }
+
+skills:
+  Languages: ["C++", "Python", "Java", "Scala"]
+  Databases: ["MySQL", "SingleStore", "HBase"]
+  Data & Streaming: ["Apache Spark", "Apache Flink", "Apache Kafka"]
+  Infrastructure: ["GCP", "Kubernetes", "Bash"]

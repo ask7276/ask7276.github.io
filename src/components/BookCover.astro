@@ -1,0 +1,55 @@
+---
+interface Props {
+  title: string;
+  author: string;
+  color?: string;
+  text?: string;
+  size?: 'big' | 'shelf';
+  tilt?: boolean;
+}
+const { title, author, color = '#b5673f', text = '#fbf3ea', size = 'shelf', tilt = false } = Astro.props;
+const authorLabel = author.length > 22 ? author.replace(/^.*?\s/, '') : author;
+---
+<div class:list={['cover', `cover--${size}`, tilt && 'cover--tilt']} style={`background: ${color}; color: ${text}`}>
+  <div aria-hidden="true" class="spine"></div>
+  <span class="title">{title}</span>
+  <span class="author">{authorLabel}</span>
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  .cover--big {
+    width: 230px;
+    height: 330px;
+    border-radius: 3px 8px 8px 3px;
+    box-shadow: 0 18px 40px rgba(42, 29, 21, 0.18);
+    padding: 28px 24px 24px 34px;
+  }
+  .cover--shelf {
+    aspect-ratio: 2 / 3;
+    width: 100%;
+    border-radius: 2px 6px 6px 2px;
+    box-shadow: 0 10px 22px rgba(42, 29, 21, 0.12);
+    padding: 18px 14px 16px 22px;
+  }
+  .cover--tilt { transform: rotate(-4deg); }
+  .cover--big .title  { font-family: var(--serif); font-size: 26px; line-height: 1.15; }
+  .cover--big .author { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .cover--shelf .title  { font-family: var(--serif); font-size: 19px; line-height: 1.2; }
+  .cover--shelf .author { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .spine {
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(0, 0, 0, 0.12);
+  }
+  .cover--big .spine { left: 10px; }
+</style>

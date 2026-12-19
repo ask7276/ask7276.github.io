@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+
+// To add an article, create a file in src/content/posts/ with this frontmatter:
+//
+// ---
+// title: "Your Post Title"
+// date: 2026-12-20
+// category: tech   # or: books
+// summary: "One-line description shown in the list."
+// featured: false
+// ---
+//
+// Then uncomment the posts import below and restore the timeline rendering.
+// import { getCollection } from 'astro:content';
+// import { tagMeta, formatLongDate } from '../../lib/site';
+// const posts = (await getCollection('posts')).sort(
+//   (a, b) => b.data.date.getTime() - a.data.date.getTime()
+// );
+---
+<Base title={`${site.name} - Writing`} active="writing" decoration="home">
+  <section class="head">
+    <span class="label">Writing</span>
+    <h1 class="hero">Notes I <em>keep</em>.</h1>
+  </section>
+
+  <section class="coming-soon">
+    <p class="message">Essays and notes are on their way. Check back soon.</p>
+  </section>
+</Base>
+
+<style>
+  h1.hero { font-size: 60px; }
+
+  .head { display: flex; flex-direction: column; gap: 18px; }
+
+  .coming-soon {
+    display: flex;
+    align-items: center;
+    padding: 64px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .message {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 720px) {
+    h1.hero { font-size: 44px; }
+  }
+</style>

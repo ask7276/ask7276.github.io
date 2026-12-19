@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2a1d15}a:hover{color:#a0532d}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100%; background-color: #f8f2ea; color: #2a1d15; font-family: Inter, system-ui, sans-serif; padding: 36px 64px 72px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; left: -200px; bottom: -220px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(160,83,45,0.12)"></div>
+
+<div style="position: relative; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px">
+<a href="SandEditorial.dc.html" style="font-family: 'Playfair Display', serif; font-size: 26px; text-decoration: none">Anket Kotkar</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 16px">
+<a href="SandEditorial.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Home</a>
+<a href="LiveWriting.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Writing</a>
+<a href="LiveBooks.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Books</a>
+<a href="LiveExperience.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Experience</a>
+<a href="LiveAbout.dc.html" style="text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid #2a1d15">About</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 0 1 340px; position: relative; padding: 18px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-left: 1.5px solid #8a6f5c; border-top: 1.5px solid #8a6f5c"></div>
+<div aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; border-right: 1.5px solid #8a6f5c; border-bottom: 1.5px solid #8a6f5c"></div>
+<div style="aspect-ratio: 4 / 5; width: 100%; background: #ebdfd0; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #6b5242">[Your photo]</div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: #7a5f4d">About</span>
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 56px; line-height: 1.08; font-weight: 400">Hi, I'm <em style="font-style: italic">Anket</em>.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3b2a20; max-width: 560px">Engineer in Bangalore. I build finance and data systems by day, and read and write about them the rest of the time.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 12px; border-radius: 999px; background: #e4e9df; font-size: 13px">Goldman Sachs</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #e4e9df; font-size: 13px">ex-Flipkart</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #f2e8cf; font-size: 13px">IIT Guwahati</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #e1e6ee; font-size: 13px">Data systems</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #f0e0d2; font-size: 13px">Reading</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #ffffff; font-size: 13px">[Your hobby]</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #7a5f4d">Achievements</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<sc-for list="{{wins}}" as="w" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: 8px; background: #f2e8cf">
+<span style="font-family: 'Playfair Display', serif; font-size: 44px; line-height: 1">{{w.v}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #4a372b">{{w.l}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 40px; padding-top: 32px; border-top: 1px solid rgba(42,29,21,0.14)">
+<h2 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #7a5f4d">Say hi</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 36px; font-family: 'Playfair Display', serif; font-size: 22px">
+<a href="#">[Email]</a>
+<a href="#">GitHub</a>
+<a href="#">LinkedIn</a>
+</div>
+</section>
+
+<footer style="font-size: 14px; color: #6b5242">© 2026 Anket Kotkar</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      wins: [
+        { v: 'AIR 79', l: 'ICPC Asia Kanpur-Mathura Regionals' },
+        { v: 'AIR 460', l: 'Google Kick Start Round C, of 10,000+' },
+        { v: 'Top 60', l: 'Indian National Mathematics Olympiad' },
+        { v: 'Top 1%', l: 'National Physics Olympiad, selected for INPhO' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

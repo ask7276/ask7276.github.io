@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Books - livelier sample</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2a1d15}a:hover{color:#a0532d}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100%; background-color: #f8f2ea; color: #2a1d15; font-family: Inter, system-ui, sans-serif; padding: 36px 64px 72px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; left: -200px; top: 300px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(160,83,45,0.12)"></div>
+
+<div style="position: relative; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px">
+<a href="SandEditorial.dc.html" style="font-family: 'Playfair Display', serif; font-size: 26px; text-decoration: none">Anket Kotkar</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 16px">
+<a href="SandEditorial.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Home</a>
+<a href="LiveWriting.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Writing</a>
+<a href="LiveBooks.dc.html" style="text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid #2a1d15">Books</a>
+<a href="LiveExperience.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Experience</a>
+<a href="LiveAbout.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">About</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: #7a5f4d">On my desk</span>
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 52px; line-height: 1.1; font-weight: 400">Designing Data-Intensive <em style="font-style: italic">Applications</em></h1>
+<span style="font-size: 17px; color: #5a4436">Martin Kleppmann</span>
+<div style="display: flex; align-items: center; gap: 14px; max-width: 420px">
+<div style="flex: 1; height: 6px; border-radius: 3px; background: #ebdfd0"><div style="width: 60%; height: 6px; border-radius: 3px; background: #b5673f"></div></div>
+<span style="font-size: 14px; font-weight: 600; color: #8a4724">60%</span>
+</div>
+</div>
+<div style="flex: 0 0 auto; display: flex; justify-content: center; padding: 20px 40px">
+<div style="position: relative; width: 230px; height: 330px; border-radius: 3px 8px 8px 3px; background: #b5673f; box-shadow: 0 18px 40px rgba(42,29,21,0.18); transform: rotate(-4deg); display: flex; flex-direction: column; justify-content: space-between; padding: 28px 24px 24px 34px; box-sizing: border-box; color: #fbf3ea">
+<div aria-hidden="true" style="position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: rgba(0,0,0,0.12)"></div>
+<span style="font-family: 'Playfair Display', serif; font-size: 26px; line-height: 1.15">Designing Data-Intensive Applications</span>
+<span style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Kleppmann</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #7a5f4d">The shelf</h2>
+<span style="font-size: 14px; color: #6b5242">[9] books in 2026</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 40px 28px">
+<sc-for list="{{books}}" as="b" hint-placeholder-count="6">
+<a href="LiveWriting.dc.html" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none">
+<div style="position: relative; aspect-ratio: 2 / 3; border-radius: 2px 6px 6px 2px; background: {{b.c}}; box-shadow: 0 10px 22px rgba(42,29,21,0.12); padding: 18px 14px 16px 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: {{b.fg}}">
+<div aria-hidden="true" style="position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: rgba(0,0,0,0.10)"></div>
+<span style="font-family: 'Playfair Display', serif; font-size: 19px; line-height: 1.2">{{b.t}}</span>
+<span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase">{{b.a}}</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-size: 13px; color: #6b5242">{{b.when}}</span>
+<span role="img" aria-label="{{b.rateLabel}}" style="display: flex; gap: 3px">
+<sc-for list="{{b.dots}}" as="d" hint-placeholder-count="5"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{d}}"></span></sc-for>
+</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<footer style="font-size: 14px; color: #6b5242">© 2026 Anket Kotkar</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      { t: 'Atomic Habits', a: 'James Clear', c: '#e9d8b8', fg: '#2a1d15', when: 'Dec 2025', r: 4 },
+      { t: 'Deep Work', a: 'Cal Newport', c: '#3f5a4c', fg: '#f4efe6', when: 'Oct 2025', r: 5 },
+      { t: 'The Pragmatic Programmer', a: 'Hunt & Thomas', c: '#d9c9e0', fg: '#2a1d15', when: 'Aug 2025', r: 4 },
+      { t: 'Thinking, Fast and Slow', a: 'Kahneman', c: '#2f3f5c', fg: '#f4efe6', when: 'Jun 2025', r: 4 },
+      { t: 'Sapiens', a: 'Yuval Noah Harari', c: '#c98a6b', fg: '#2a1d15', when: 'Apr 2025', r: 3 },
+      { t: 'Clean Code', a: 'Robert C. Martin', c: '#cfe0d6', fg: '#2a1d15', when: 'Feb 2025', r: 3 }
+    ];
+    return {
+      books: raw.map((b) => ({ ...b, rateLabel: b.r + ' out of 5', dots: [1,2,3,4,5].map((i) => i <= b.r ? '#b5673f' : '#e3d5c5') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

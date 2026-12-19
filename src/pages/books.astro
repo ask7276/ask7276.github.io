@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BookCover from '../components/BookCover.astro';
+import { site } from '../lib/site';
+
+const all = await getCollection('books');
+const reading = all.find((b) => b.data.status === 'reading');
+---
+<Base title={`${site.name} - Books`} active="books" decoration="home">
+  {reading && (
+    <section class="current">
+      <div class="current__text">
+        <span class="label">On my desk</span>
+        <h1 class="hero">{reading.data.title}</h1>
+        <span class="author">{reading.data.author}</span>
+      </div>
+      <div class="current__cover">
+        <BookCover
+          title={reading.data.title}
+          author={reading.data.author}
+          color={reading.data.coverColor}
+          text={reading.data.coverText}
+          size="big"
+          tilt={true}
+        />
+      </div>
+    </section>
+  )}
+
+  <section class="shelf-wrap">
+    <div class="shelf-head">
+      <h2 class="label">The shelf</h2>
+    </div>
+    <div class="shelf">
+      <div class="item placeholder">
+        <div class="placeholder-cover">
+          <span>Coming soon</span>
+        </div>
+        <div class="footer-row">
+          <span class="when">Reviews on the way</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1.hero {
+    font-size: 52px;
+    line-height: 1.1;
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+  }
+
+  .current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px 72px;
+  }
+  .current__text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; }
+  .current__cover {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    padding: 20px 40px;
+  }
+  .author { font-size: 17px; color: var(--text-2); }
+
+  .shelf-wrap { display: flex; flex-direction: column; gap: 32px; }
+  .shelf-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .shelf-head h2 { margin: 0; font-weight: 500; }
+  .count { font-size: 14px; color: var(--text-muted); }
+
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 40px 28px;
+  }
+  .item { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
+
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .when { font-size: 13px; color: var(--text-muted); }
+
+  .placeholder-cover {
+    aspect-ratio: 2 / 3;
+    background: #ebdfd0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  .dots { display: flex; gap: 3px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+  @media (max-width: 720px) {
+    h1.hero { font-size: 40px; }
+  }
+</style>

@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import Chip from '../components/Chip.astro';
+import { site, experience, TINTS, type TimelineItem } from '../lib/site';
+
+const sections: { title: string; items: TimelineItem[] }[] = [
+  { title: 'Work', items: experience.jobs },
+  { title: 'Education', items: experience.education }
+];
+---
+<Base title={`${site.name} - Experience`} active="experience" decoration="home">
+  <section class="head">
+    <span class="label">Experience</span>
+    <h1 class="hero">
+      {experience.headline.before}<em>{experience.headline.emphasis}</em>{experience.headline.after}
+    </h1>
+  </section>
+
+  {sections.map((section) => (
+    section.items.length > 0 && (
+      <section class="timeline-wrap">
+        <h2 class="section-heading">{section.title}</h2>
+        <div class="timeline">
+          <div aria-hidden="true" class="line"></div>
+          {section.items.map((j) => (
+            <div class="job">
+              <div aria-hidden="true" class="dot" style={`background: ${TINTS[j.kind].dot}`}></div>
+              <span class="dates">{j.dates}</span>
+              <div class="org-row">
+                <div class="brand-mark" aria-hidden="true">
+                  {j.logo
+                    ? <img src={j.logo} alt="" />
+                    : <span class="serif">{j.initial}</span>}
+                </div>
+                <div class="org-text">
+                  <span class="org serif">{j.org}</span>
+                  <span class="role">{j.role}</span>
+                </div>
+              </div>
+              {j.summary && <p class="summary">{j.summary}</p>}
+              {j.chips.length > 0 && (
+                <div class="chips">
+                  {j.chips.map((c) => <Chip label={c} tint={j.kind === 'edu' ? 'edu' : 'tech'} />)}
+                </div>
+              )}
+              {j.points.length > 0 && (
+                <details class="more">
+                  <summary>
+                    <span class="show">Show details</span>
+                    <span class="hide">Hide details</span>
+                  </summary>
+                  <ul>{j.points.map((pt) => <li>{pt}</li>)}</ul>
+                </details>
+              )}
+              {!j.summary && j.chips.length === 0 && j.points.length === 0 && (
+                <p class="placeholder">Just joined, writeup coming soon.</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  ))}
+</Base>
+
+<style>
+  h1.hero { font-size: 60px; }
+
+  .head { display: flex; flex-direction: column; gap: 18px; margin-top: -32px; }
+  .head + .timeline-wrap { margin-top: -28px; }
+  .timeline-wrap + .timeline-wrap { margin-top: -32px; }
+  .job:last-child { padding-bottom: 0; }
+
+  .timeline-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .section-heading {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 26px;
+    font-style: italic;
+    color: var(--label);
+  }
+
+  .timeline { position: relative; padding-left: 44px; }
+  .line {
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    bottom: 10px;
+    width: 1.5px;
+    background: var(--rule-strong);
+  }
+
+  .job {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 44px;
+  }
+  .dot {
+    position: absolute;
+    left: -44px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 4px solid var(--bg);
+    box-sizing: border-box;
+  }
+  .dates { font-size: 14px; font-weight: 500; color: var(--accent); }
+
+  .org-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .org-text { display: flex; flex-direction: column; gap: 2px; }
+  .org { font-family: var(--serif); font-size: 28px; }
+  .role { font-size: 15px; color: var(--text-2); }
+
+  .summary {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #3b2a20;
+    max-width: 680px;
+  }
+  .placeholder {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .more { font-size: 15px; }
+  .more summary {
+    cursor: pointer;
+    color: var(--accent);
+    list-style: none;
+    display: inline-block;
+    padding: 4px 0;
+    min-height: 32px;
+  }
+  .more summary::marker { content: ''; }
+  .more .hide { display: none; }
+  .more[open] .show { display: none; }
+  .more[open] .hide { display: inline; }
+  .more ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4a372b;
+    max-width: 720px;
+  }
+
+  @media (max-width: 720px) {
+    h1.hero { font-size: 44px; }
+    .section-heading { font-size: 15px; }
+    .org { font-size: 24px; }
+  }
+</style>

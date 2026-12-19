@@ -1,0 +1,51 @@
+---
+import { site } from '../lib/site';
+interface Props { active?: 'home' | 'writing' | 'books' | 'experience' }
+const { active = 'home' } = Astro.props;
+const tabs: { key: Props['active']; label: string; href: string }[] = [
+  { key: 'home',       label: 'Home',       href: '/' },
+  { key: 'writing',    label: 'Writing',    href: '/writing' },
+  { key: 'books',      label: 'Books',      href: '/books' },
+  { key: 'experience', label: 'Experience', href: '/experience' },
+];
+---
+<header class="site-header">
+  <a href="/" class="brand">{site.name}</a>
+  <nav>
+    {tabs.map((t) => (
+      <a href={t.href} class:list={['tab', { 'tab--active': t.key === active }]}>{t.label}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 40px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 36px;
+    font-size: 16px;
+  }
+  .tab {
+    text-decoration: none;
+    padding-bottom: 4px;
+    color: var(--text-2);
+    border-bottom: 1px solid transparent;
+  }
+  .tab--active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+  }
+</style>

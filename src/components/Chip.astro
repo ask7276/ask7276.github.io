@@ -1,0 +1,17 @@
+---
+import { TINTS, type TintKey } from '../lib/site';
+interface Props { label: string; tint?: TintKey }
+const { label, tint = 'tech' } = Astro.props;
+const { tint: bg } = TINTS[tint];
+---
+<span class="chip" style={`background: ${bg}`}>{label}</span>
+
+<style>
+  .chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text);
+    display: inline-block;
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import Chip from '../components/Chip.astro';
+import { site } from '../lib/site';
+
+const books = await getCollection('books');
+const reading = books.find((b) => b.data.status === 'reading');
+---
+<Base title={`${site.name} - Home`} active="home" decoration="home" variant="home">
+  <section class="hero-section">
+    <div class="hero__text">
+      <span class="label">{site.label}</span>
+      <h1 class="hero">
+        {site.heroHeadline.before}<em>{site.heroHeadline.emphasis}</em>{site.heroHeadline.after}
+      </h1>
+      <p class="bio">{site.heroBio}</p>
+      <div class="chips">
+        {site.interests.map((c) => <Chip label={c.label} tint={c.tint} />)}
+      </div>
+      {reading && (
+        <p class="reading">
+          Now reading: <em class="serif">{reading.data.title}</em>
+        </p>
+      )}
+    </div>
+    <div class="hero__photo">
+      <PhotoFrame corners="four" />
+    </div>
+  </section>
+
+  <section class="highlights">
+    <h2 class="label">Highlights</h2>
+    {/* To add an entry, copy this block:
+      <div class="highlight">
+        <span class="highlight__title">Title here</span>
+        <span class="highlight__desc">Short description here</span>
+      </div>
+    */}
+    <p class="coming-soon">More coming soon.</p>
+  </section>
+</Base>
+
+<style>
+  h1.hero { font-size: 68px; }
+
+  .hero-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px 72px;
+  }
+  .hero__text {
+    flex: 1 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .hero__photo { flex: 0 1 420px; }
+  .bio {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--text-2);
+    max-width: 680px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .reading {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  .reading em.serif {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--text);
+  }
+
+  .highlights {
+    display: flex;
+    flex-direction: column;
+  }
+  .highlights h2 { margin: 0 0 16px; font-weight: 500; }
+  .highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .highlight__title {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+  }
+  .highlight__desc {
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 720px) {
+    h1.hero { font-size: 44px; }
+  }
+</style>

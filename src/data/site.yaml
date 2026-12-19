@@ -1,0 +1,30 @@
+name: Anket Kotkar
+role: Software Engineer at Stripe
+location: Bangalore
+label: Tech · Books · Notes
+heroHeadline:
+  before: "Writing down what I "
+  emphasis: "learn"
+  after: ", build, and read."
+heroBio: >-
+  I'm Anket Kotkar, a software engineer and IIT Guwahati graduate with a
+  background spanning quant finance and large-scale data systems. I'm drawn to
+  hard technical problems, especially ones with real-world impact. Currently at
+  Stripe, always looking for the next thing worth building.
+aboutHeadline:
+  before: "Hi, I'm "
+  emphasis: "Anket"
+  after: "."
+aboutBio: >-
+  Engineer in Bangalore. I build finance and data systems by day, and read and
+  write about them the rest of the time.
+photo: /photo.jpg
+email: anketkotkar274@gmail.com
+github: https://github.com/ask7276
+linkedin: https://www.linkedin.com/in/anket12/
+interests:
+  - { label: "Stripe", tint: work }
+  - { label: "ex-Goldman Sachs", tint: work }
+  - { label: "ex-Flipkart", tint: work }
+  - { label: "IIT Guwahati", tint: edu }
+  - { label: "Data systems", tint: tech }

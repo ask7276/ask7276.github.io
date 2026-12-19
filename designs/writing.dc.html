@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Writing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2a1d15}a:hover{color:#a0532d}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100%; background-color: #f8f2ea; color: #2a1d15; font-family: Inter, system-ui, sans-serif; padding: 36px 64px 72px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; right: -180px; top: -200px; width: 520px; height: 520px; border-radius: 50%; border: 1px solid rgba(160,83,45,0.14)"></div>
+
+<div style="position: relative; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px">
+<a href="SandEditorial.dc.html" style="font-family: 'Playfair Display', serif; font-size: 26px; text-decoration: none">Anket Kotkar</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 16px">
+<a href="SandEditorial.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Home</a>
+<a href="LiveWriting.dc.html" style="text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid #2a1d15">Writing</a>
+<a href="LiveBooks.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Books</a>
+<a href="LiveExperience.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">Experience</a>
+<a href="LiveAbout.dc.html" style="text-decoration: none; padding-bottom: 4px; color: #5a4436">About</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: #7a5f4d">Writing</span>
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 60px; line-height: 1.05; font-weight: 400">Notes I <em style="font-style: italic">keep</em>.</h1>
+</div>
+<div style="display: flex; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border-radius: 8px; background: #e1e6ee; min-width: 120px">
+<span style="font-family: 'Playfair Display', serif; font-size: 40px; line-height: 1">{{techCount}}</span>
+<span style="font-size: 14px; color: #3b2a20">tech posts</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border-radius: 8px; background: #f0e0d2; min-width: 120px">
+<span style="font-family: 'Playfair Display', serif; font-size: 40px; line-height: 1">{{bookCount}}</span>
+<span style="font-size: 14px; color: #3b2a20">book notes</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 36px">
+<div role="group" aria-label="Filter posts" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" style="min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1px solid #2a1d15; background: {{f.bg}}; color: {{f.fg}}; font-family: Inter, sans-serif; font-size: 15px; cursor: pointer">{{f.label}}</button>
+</sc-for>
+</div>
+
+<div style="position: relative; padding-left: 44px">
+<div aria-hidden="true" style="position: absolute; left: 11px; top: 10px; bottom: 10px; width: 1.5px; background: rgba(42,29,21,0.18)"></div>
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="6">
+<a href="#" style="position: relative; display: flex; flex-direction: column; gap: 8px; padding-bottom: 40px; text-decoration: none">
+<span aria-hidden="true" style="position: absolute; left: -44px; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: {{p.dot}}; border: 4px solid #f8f2ea; box-sizing: border-box"></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<span style="font-size: 14px; font-weight: 500; color: #6b5242">{{p.date}}</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: {{p.tint}}; font-size: 12px; color: #2a1d15">{{p.tag}}</span>
+</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 28px; line-height: 1.2">{{p.title}}</span>
+<span style="font-size: 16px; color: #5a4436; max-width: 680px">{{p.line}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<footer style="font-size: 14px; color: #6b5242">© 2026 Anket Kotkar</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1640}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'All' }; }
+  renderVals() {
+    const T = { tag: 'Tech', dot: '#7f93b0', tint: '#e1e6ee' };
+    const B = { tag: 'Books', dot: '#b5673f', tint: '#f0e0d2' };
+    const all = [
+      { ...T, title: 'How database indexes actually work', line: 'B-trees, LSM trees, and why your query plan picks one.', date: 'Nov 28, 2026' },
+      { ...B, title: 'Notes on Designing Data-Intensive Applications', line: 'Part 1: reliability, scalability and data models.', date: 'Nov 20, 2026' },
+      { ...T, title: 'TIL: Python generators and lazy evaluation', line: 'yield, memory use, and when generators beat lists.', date: 'Nov 14, 2026' },
+      { ...B, title: 'What I took away from Atomic Habits', line: 'The ideas that stuck, and the ones I dropped.', date: 'Dec 12, 2025' },
+      { ...T, title: 'Dual-write cutovers without downtime', line: 'A checklist for moving a live service between databases.', date: 'Oct 3, 2025' },
+      { ...T, title: 'Flink vs Spark streaming, in plain words', line: 'What each is good at, from running both in production.', date: 'Aug 21, 2025' }
+    ];
+    const f = this.state.filter;
+    return {
+      techCount: all.filter((p) => p.tag === 'Tech').length,
+      bookCount: all.filter((p) => p.tag === 'Books').length,
+      posts: f === 'All' ? all : all.filter((p) => p.tag === f),
+      filters: ['All', 'Tech', 'Books'].map((label) => ({
+        label,
+        bg: label === f ? '#2a1d15' : 'transparent',
+        fg: label === f ? '#f8f2ea' : '#2a1d15',
+        pick: () => this.setState({ filter: label })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+---
+import { TINTS, type TintKey } from '../lib/site';
+interface Props { value: string; label: string; tint?: TintKey; size?: 'lg' | 'sm' }
+const { value, label, tint = 'books', size = 'lg' } = Astro.props;
+const { tint: bg } = TINTS[tint];
+const numSize = size === 'lg' ? 48 : 40;
+---
+<div class="tile" style={`background: ${bg}`}>
+  <span class="val" style={`font-size: ${numSize}px`}>{value}</span>
+  <span class="lab">{label}</span>
+</div>
+
+<style>
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px;
+    border-radius: 8px;
+  }
+  .val {
+    font-family: var(--serif);
+    line-height: 1;
+    color: var(--text);
+  }
+  .lab {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #4a372b;
+  }
+</style>

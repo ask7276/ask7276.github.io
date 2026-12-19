@@ -1,0 +1,45 @@
+---
+import { site } from '../lib/site';
+interface Props { corners?: 'four' | 'two' }
+const { corners = 'four' } = Astro.props;
+---
+<div class="frame">
+  {corners === 'four' && <>
+    <div aria-hidden="true" class="corner c-tl"></div>
+    <div aria-hidden="true" class="corner c-tr"></div>
+    <div aria-hidden="true" class="corner c-bl"></div>
+    <div aria-hidden="true" class="corner c-br"></div>
+  </>}
+  {corners === 'two' && <>
+    <div aria-hidden="true" class="corner c-tl"></div>
+    <div aria-hidden="true" class="corner c-br"></div>
+  </>}
+  <div class="photo">
+    <img src="/profile.jpeg" alt={site.name} />
+  </div>
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    padding: 18px;
+    box-sizing: border-box;
+  }
+  .corner { position: absolute; width: 22px; height: 22px; }
+  .c-tl { left: 0; top: 0; border-left: 1.5px solid #8a6f5c; border-top: 1.5px solid #8a6f5c; }
+  .c-tr { right: 0; top: 0; border-right: 1.5px solid #8a6f5c; border-top: 1.5px solid #8a6f5c; }
+  .c-bl { left: 0; bottom: 0; border-left: 1.5px solid #8a6f5c; border-bottom: 1.5px solid #8a6f5c; }
+  .c-br { right: 0; bottom: 0; border-right: 1.5px solid #8a6f5c; border-bottom: 1.5px solid #8a6f5c; }
+  .photo {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    overflow: hidden;
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+</style>

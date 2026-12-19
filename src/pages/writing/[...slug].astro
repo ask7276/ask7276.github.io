@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { tagMeta, formatLongDate, site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const meta = tagMeta(post.data.category);
+---
+<Base title={`${post.data.title} - ${site.name}`} description={post.data.summary} active="writing" decoration="home">
+  <article class="post">
+    <header class="post__head">
+      <span class="meta">
+        <span class="date">{formatLongDate(post.data.date)}</span>
+        <span class="tag" style={`background: ${meta.tint}; color: ${meta.text}`}>{meta.label}</span>
+      </span>
+      <h1 class="post__title serif">{post.data.title}</h1>
+      <p class="post__summary">{post.data.summary}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="back"><a href="/writing/">&larr; All writing</a></p>
+  </article>
+</Base>
+
+<style>
+  .post { display: flex; flex-direction: column; gap: 40px; }
+  .post__head {
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .date { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+  .tag { padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+  .post__title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 1.12;
+  }
+  .post__summary {
+    margin: 0;
+    font-size: 19px;
+    color: var(--text-2);
+    max-width: 680px;
+  }
+  .back {
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+    font-size: 15px;
+  }
+  .back a { color: var(--accent); text-decoration: none; }
+  .back a:hover { color: var(--accent-hover); }
+
+  @media (max-width: 720px) {
+    .post__title { font-size: 32px; }
+  }
+</style>
